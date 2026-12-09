@@ -6,6 +6,14 @@ import { renderChart, sparkline } from './chart.js';
 
 const view = document.getElementById('view');
 const topSearch = document.getElementById('search-top');
+// The compact top-bar search is narrow on phones, so use a short placeholder there.
+{
+  const input = topSearch.querySelector('input');
+  const mq = window.matchMedia('(max-width: 720px)');
+  const setPh = () => { input.placeholder = mq.matches ? 'Search' : 'Paste a mint address or search a token'; };
+  setPh();
+  mq.addEventListener('change', setPh);
+}
 const UTM = 'utm_source=solana-token-briefing&utm_medium=referral';
 const CG_API_URL = `https://www.coingecko.com/en/api?${UTM}`;
 const QUICK = [
