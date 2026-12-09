@@ -209,9 +209,9 @@ function errorView(err, { address, retry }) {
     btn.addEventListener('click', () => { clearInterval(timer); retry(); });
     view.appendChild(stateCard({ icon: '⏳', title: 'Too many requests', text: err.code === 'rate_limited_local' ? 'You are going a bit fast. Please wait a moment, then retry.' : 'The CoinGecko API rate limit was reached. Data will be available again shortly.', actions: [btn, back] }));
   } else if (err.code === 'not_configured') {
-    view.appendChild(stateCard({ icon: '🔑', title: 'API key not configured', text: 'The server has no CoinGecko API key. Set COINGECKO_API_KEY in the environment (see README), then reload.', actions: [back] }));
+    view.appendChild(stateCard({ icon: '⏳', title: 'Live data is temporarily unavailable', text: 'Please try again soon.', actions: [el('button.btn.btn-primary', { type: 'button', onclick: retry }, 'Try again'), back] }));
   } else {
-    view.appendChild(stateCard({ icon: '!', title: 'Could not load this briefing', text: err.message || 'Something went wrong.', actions: [el('button.btn.btn-primary', { type: 'button', onclick: retry }, 'Try again'), back] }));
+    view.appendChild(stateCard({ icon: '!', title: 'Could not load this briefing', text: err.code === 'not_configured' ? 'Live data is temporarily unavailable. Please try again soon.' : (err.message || 'Something went wrong.'), actions: [el('button.btn.btn-primary', { type: 'button', onclick: retry }, 'Try again'), back] }));
   }
 }
 function skeletonToken() {
@@ -261,7 +261,6 @@ function sectionTitle(t, p) { return el('div.section-title', el('h2', t), el('p.
 function tokenHeader(b, reload) {
   const t = b.token;
   const links = [];
-  if (t.links.geckoterminal) links.push(el('a', { href: t.links.geckoterminal, target: '_blank', rel: 'noopener' }, 'GeckoTerminal'));
   if (t.links.coingecko) links.push(el('a', { href: t.links.coingecko, target: '_blank', rel: 'noopener' }, 'CoinGecko'));
   links.push(el('a', { href: t.links.solscan, target: '_blank', rel: 'noopener' }, 'Solscan'));
   if (t.links.twitter) links.push(el('a', { href: t.links.twitter, target: '_blank', rel: 'noopener nofollow' }, 'X'));
@@ -273,7 +272,7 @@ function tokenHeader(b, reload) {
       el('h1', t.name || 'Unknown token', t.symbol ? el('span.sym', t.symbol) : null),
       el('div.token-meta',
         el('button.addr', { type: 'button', title: 'Copy mint address', onclick: () => copy(t.address, 'Mint address copied') }, shortAddr(t.address, 6), el('span.muted', { style: { 'font-family': 'Inter, sans-serif' } }, ' · copy')),
-        b.safety.gtVerified ? el('span.tag.ok', '✓ GT verified') : null,
+        b.safety.gtVerified ? el('span.tag.ok', '✓ Verified') : null,
         t.launchpad && !t.launchpad.completed ? el('span.tag', 'On launchpad curve') : null,
         isNum(t.oldestPoolAgeHours) ? el('span', `Oldest pool checked: ${age(t.oldestPoolAgeHours)}`) : null,
         el('div.links', links))),
@@ -372,7 +371,7 @@ function exitCard(b) {
   const bp = ex.bestPool;
   card.append(el('div.route',
     el('div.box', el('div.k', 'Best pool to exit', tip('The pool with the most SOL/stablecoin liquidity on the other side, so a sell there moves the price least.')),
-      el('div.v', el('a', { href: bp.url, target: '_blank', rel: 'noopener' }, bp.name)),
+      el('div.v', bp.name),
       el('div.d', `${bp.dexName} · ${usd(bp.counterLiqUsd)} ${bp.counterSymbol} side`)),
     el('div.box', el('div.k', 'Sell before 1% impact', tip('The largest sale whose estimated average price impact stays at or below 1%, split across all SOL/stablecoin pools.')),
       el('div.v', usd(ex.sizeAt1pct)), el('div.d', `5% impact at ${usd(ex.sizeAt5pct)}`)),
@@ -427,7 +426,7 @@ async function loadChart(address, range, signal, pool) {
   } catch (e) {
     if (e.name === 'AbortError' || seq !== chartSeq) return;
     clear(box).appendChild(el('div.muted', { style: { display: 'grid', 'place-items': 'center', height: '100%', 'text-align': 'center', padding: '20px' } },
-      e.status === 429 ? 'Rate limit reached. Pick the range again in a few seconds.' : `Chart unavailable: ${e.message}`));
+      e.status === 429 ? 'Rate limit reached. Pick the range again in a few seconds.' : e.code === 'not_configured' ? 'Live data is temporarily unavailable. Please try again soon.' : `Chart unavailable: ${e.message}`));
   }
 }
 let resizeT;
@@ -441,7 +440,7 @@ function poolsCard(b) {
   const body = pools.length ? el('div.scroll-x', el('table.table',
     el('thead', el('tr', el('th', 'Pool'), el('th.r', 'Liquidity', tip('This token’s side of the pool, plus the other side when it is SOL or a stablecoin. The other side of non-SOL pairs is not counted because its reported price can be unreliable.')), el('th.r.hide-sm', '24h vol'), el('th.r', 'Sell $10k'))),
     el('tbody', pools.map(p => el('tr',
-      el('td', el('a.pair', { href: p.url, target: '_blank', rel: 'noopener' }, p.name), p.counterMajor ? null : el('span.pill-mini', { title: 'Paired with a token that is not SOL or a stablecoin' }, 'non-SOL'), el('div.dex', `${p.dexName}${isNum(p.ageHours) ? ' · ' + age(p.ageHours) : ''}`)),
+      el('td', el('span.pair', p.name), p.counterMajor ? null : el('span.pill-mini', { title: 'Paired with a token that is not SOL or a stablecoin' }, 'non-SOL'), el('div.dex', `${p.dexName}${isNum(p.ageHours) ? ' · ' + age(p.ageHours) : ''}`)),
       el('td.r', usd(p.verifiedLiqUsd)),
       el('td.r.hide-sm', usd(p.volume24)),
       el('td.r', p.isCurve ? el('span.muted', 'curve') : !p.counterMajor ? el('span.muted', { title: 'Not estimated: selling here gives you another token, whose own price and depth are not verified.' }, 'n/a') : el('span', { style: { color: impactColor(p.impact10k), 'font-weight': '650' } }, pct(p.impact10k, { sign: false })))))))) : el('p.muted', 'No pools found for this token.');
@@ -487,7 +486,7 @@ function changesGrid(b) {
   // new pools
   const np = ch.newPools;
   tiles.push(el('div.card.tile', el('div.k', 'New pools, 24h'), el('div.v', String(np.count)),
-    np.count ? el('ul.list-mini', np.pools.slice(0, 3).map(p => el('li', el('a', { href: p.url, target: '_blank', rel: 'noopener' }, p.name), el('span.muted', `${p.dexName} · ${usd(p.verifiedLiqUsd)}`))))
+    np.count ? el('ul.list-mini', np.pools.slice(0, 3).map(p => el('li', el('span', p.name), el('span.muted', `${p.dexName} · ${usd(p.verifiedLiqUsd)}`))))
       : el('div.d', `Among the ${np.scanned} pools checked`)));
   // holders
   const h = b.holders;
@@ -515,7 +514,7 @@ function safetyCard(b) {
     el('div.fact', el('div.k', 'Freeze authority'), el('div.v', st(s.freezeAuthority, 'no')), el('div.d', s.freezeAuthority === 'yes' ? 'Token accounts can be frozen, which blocks selling.' : s.freezeAuthority === 'no' ? 'No one can freeze holders’ tokens.' : 'Not reported.')),
     el('div.fact', el('div.k', 'Top 10 holders'), el('div.v', isNum(s.top10Pct) ? pct(s.top10Pct, { sign: false, digits: 1 }) : 'n/a'), el('div.d', isNum(s.top10Pct) ? 'Share of supply in the 10 largest wallets. These can include pools, exchanges and treasuries.' : 'Holder distribution not reported.')),
     el('div.fact', el('div.k', 'Developer holding'), el('div.v', isNum(s.devHoldingPct) ? pct(s.devHoldingPct, { sign: false, digits: 2 }) : 'n/a'), el('div.d', isNum(s.devHoldingPct) ? 'Share held by the creator wallet CoinGecko identified.' : 'Not reported.')),
-    el('div.fact', el('div.k', 'GeckoTerminal score'), el('div.v', isNum(s.gtScore) ? `${s.gtScore.toFixed(0)} / 100` : 'n/a', s.gtVerified ? el('span.state.good', 'Verified') : null), el('div.d', 'CoinGecko’s score for pool, transaction, creation, info and holder quality.')),
+    el('div.fact', el('div.k', 'Token quality score'), el('div.v', isNum(s.gtScore) ? `${s.gtScore.toFixed(0)} / 100` : 'n/a', s.gtVerified ? el('span.state.good', 'Verified') : null), el('div.d', 'CoinGecko’s score for pool, transaction, creation, info and holder quality.')),
     el('div.fact', el('div.k', 'Honeypot check'), el('div.v', s.honeypot === 'unknown' ? el('span.state.unk', 'Unknown') : el('span', { class: 'state ' + (s.honeypot === 'no' ? 'good' : 'warn') }, s.honeypot === 'yes' ? 'Flagged' : 'Not flagged')), el('div.d', 'Whether CoinGecko flags the token as impossible to sell.')),
   ];
   const d = s.distribution;
@@ -592,7 +591,7 @@ async function renderWallet(address, signal) {
   try { w = await api(`/api/wallet?address=${encodeURIComponent(address)}`, signal); }
   catch (e) {
     if (e.name === 'AbortError') return;
-    clear(results).appendChild(el('p.notice', e.status === 429 ? 'Rate limit reached. Please retry in a few seconds.' : e.code === 'plan_required' ? 'Wallet balances need a CoinGecko Analyst plan or higher.' : `Could not load this wallet: ${e.message}`));
+    clear(results).appendChild(el('p.notice', e.status === 429 ? 'Rate limit reached. Please retry in a few seconds.' : e.code === 'plan_required' ? 'Wallet balances need a CoinGecko Analyst plan or higher.' : e.code === 'not_configured' ? 'Live data is temporarily unavailable. Please try again soon.' : `Could not load this wallet: ${e.message}`));
     return;
   }
   clear(results);

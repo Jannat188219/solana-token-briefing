@@ -28,7 +28,7 @@ Screenshots were taken headless against live data on 10 Dec 2026, around 00:18 A
 
 ## What makes it different
 
-Token pages such as DexScreener, Birdeye, GeckoTerminal and the CoinGecko token page show liquidity as one big number, often with both sides of every pool added together. That number does not tell a holder what matters before selling: **how much would I lose, and where should I sell?**
+Token pages such as DexScreener, Birdeye and the CoinGecko token page show liquidity as one big number, often with both sides of every pool added together. That number does not tell a holder what matters before selling: **how much would I lose, and where should I sell?**
 
 Solana Token Briefing turns pool reserves into an **exit estimate**:
 
@@ -109,7 +109,7 @@ All data comes from the CoinGecko API through a server-side proxy (`/api/*` → 
 | Endpoint (network `solana`) | Used for |
 | --- | --- |
 | `GET /onchain/networks/solana/tokens/{address}?include=top_pools&include_composition=true` | Price, volume, market cap / FDV, token liquidity |
-| `GET /onchain/networks/solana/tokens/{address}/info` | Holder count and distribution, mint / freeze authority, honeypot flag, GeckoTerminal score, links, image |
+| `GET /onchain/networks/solana/tokens/{address}/info` | Holder count and distribution, mint / freeze authority, honeypot flag, token quality score (`gt_score`), links, image |
 | `GET /onchain/networks/solana/tokens/{address}/pools` (pages 1–2) | Every pool the token trades in, with DEX and pair tokens |
 | `GET /onchain/networks/solana/pools/multi/{addresses}?include_composition=true&include_volume_breakdown=true` | **Pool composition** (each side's USD liquidity, the core of the exit model), buy / sell volume, locked liquidity |
 | `GET /onchain/networks/solana/pools/{pool}/ohlcv/{timeframe}?token={address}` | Chart (24h / 7d / 30d / 90d) and hourly candles for 24h price, range and volume changes |
@@ -123,7 +123,7 @@ All data comes from the CoinGecko API through a server-side proxy (`/api/*` → 
 
 Every endpoint above returned data on the Analyst plan this was built and tested with. CoinGecko's docs mark some of them as unavailable on the free Demo API (for example token OHLCV and the holders chart). The app has not been tested with a Demo key; any section whose endpoint is refused is listed as unavailable at the bottom of the briefing instead of being filled in.
 
-Attribution follows the [CoinGecko attribution guide](https://brand.coingecko.com/resources/attribution-guide): every data card and the share card say "On-chain data powered by" next to the official CoinGecko API logo (from the CoinGecko brand kit), linking to the CoinGecko API page. Pool links go to GeckoTerminal.
+Attribution follows the [CoinGecko attribution guide](https://brand.coingecko.com/resources/attribution-guide): every data card and the share card say "On-chain data powered by" next to the official CoinGecko API logo (from the CoinGecko brand kit), linking to the CoinGecko API page.
 
 ## How Solana is used
 
@@ -160,7 +160,7 @@ docs/           screenshots
 
 ## Credits
 
-- Data: [CoinGecko API](https://www.coingecko.com/en/api) and [GeckoTerminal](https://www.geckoterminal.com).
+- Data: [CoinGecko API](https://www.coingecko.com/en/api).
 - Font: [Inter](https://rsms.me/inter/) (SIL Open Font License, included).
 - Share card: [satori](https://github.com/vercel/satori) and [resvg-js](https://github.com/yisibl/resvg-js).
 
