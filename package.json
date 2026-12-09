@@ -1,0 +1,21 @@
+{
+  "name": "solana-token-briefing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One-screen briefing for any Solana token: what is happening now, whether liquidity is deep enough to exit, and what changed in 24h. Built on CoinGecko API onchain data.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test",
+    "check-secrets": "node scripts/check-secrets.mjs"
+  },
+  "engines": {
+    "node": ">=18.18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "satori": "^0.12.2"
+  }
+}

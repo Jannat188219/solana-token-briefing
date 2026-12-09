@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Solana Token Briefing</title>
+    <meta name="description" content="Can you exit? Live price impact, exit liquidity and 24h changes for any Solana token, in plain words. Built on CoinGecko API on-chain data.">
+    <meta name="theme-color" content="#0B0F14">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/app.css">
+    <!--OG:START-->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Solana Token Briefing">
+    <meta property="og:description" content="Can you exit? Live price impact, exit liquidity and 24h changes for any Solana token, in plain words.">
+    <meta name="twitter:card" content="summary">
+    <!--OG:END-->
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="/" data-nav="home" aria-label="Solana Token Briefing home">
+          <img src="/favicon.svg" alt="" width="28" height="28">
+          <span>Solana Token Briefing</span>
+        </a>
+        <form class="search search-compact" id="search-top" role="search" autocomplete="off" hidden>
+          <input type="search" name="q" placeholder="Paste a mint address or search a token" aria-label="Token mint address, name or symbol" spellcheck="false">
+          <div class="suggest" role="listbox" hidden></div>
+        </form>
+        <button class="btn btn-ghost" id="wallet-btn" type="button">Check my wallet</button>
+      </div>
+    </header>
+
+    <main id="main" class="wrap" tabindex="-1">
+      <noscript><p class="notice">This app needs JavaScript to load live data.</p></noscript>
+      <div id="view"></div>
+    </main>
+
+    <footer class="footer wrap">
+      <div class="attribution">
+        <span>Price &amp; on-chain data powered by</span>
+        <a href="https://www.coingecko.com/en/api?utm_source=solana-token-briefing&amp;utm_medium=referral" target="_blank" rel="noopener"><img src="/brand/coingecko-api-lockup.svg" alt="CoinGecko API" height="22"></a>
+        <a href="https://www.geckoterminal.com/?utm_source=solana-token-briefing&amp;utm_medium=referral" target="_blank" rel="noopener"><img src="/brand/geckoterminal-lockup.svg" alt="GeckoTerminal" height="20"></a>
+      </div>
+      <p class="fine">Information only, not financial advice. Nothing here is a signal to buy or sell, and nothing predicts prices. Price-impact figures are estimates from live pool reserves using a constant-product model. Concentrated-liquidity pools can behave differently, and fees are not included. Always check a live quote before trading. DEX data only: centralized exchanges are not included.</p>
+      <p class="fine">Built from December 2026 for the Superteam × CoinGecko “Long Tail” hackathon (Analytics, Data &amp; Media track). Not affiliated with or endorsed by CoinGecko.</p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
