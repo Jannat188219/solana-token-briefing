@@ -272,6 +272,7 @@ button, input { font: inherit; color: inherit; }
   .hero { padding-top: 40px; }
   .search-hero .search-row { flex-direction: column; }
   .search-hero .search-row .btn { height: 50px; }
+  .search-hero input { font-size: 15px; padding-left: 42px; background-position: 15px 50%; }
   .token-actions { margin-left: 0; width: 100%; }
   .token-actions > * { flex: 1; }
   .token-actions .btn { width: 100%; }

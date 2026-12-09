@@ -159,7 +159,7 @@ function renderHome() {
   const form = el('form.search.search-hero', { role: 'search', autocomplete: 'off' },
     el('div.search-row',
       el('div', { style: { position: 'relative', flex: '1' } },
-        el('input', { type: 'search', name: 'q', placeholder: 'Paste a Solana token mint, or search JUP, BONK…', 'aria-label': 'Token mint address, name or symbol', spellcheck: 'false', autofocus: true }),
+        el('input', { type: 'search', name: 'q', placeholder: 'Mint address or token name', 'aria-label': 'Token mint address, name or symbol', spellcheck: 'false', autofocus: true }),
         el('div.suggest', { role: 'listbox', hidden: true })),
       el('button.btn.btn-primary', { type: 'submit' }, 'Get briefing')));
   // the suggest list must be a child of the element holding .search positioning
