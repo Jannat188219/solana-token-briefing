@@ -22,7 +22,7 @@ It never gives buy or sell signals and never predicts prices. Every number on sc
 
 ![Home](docs/screenshots/home.png)
 
-Screenshots were taken headless against live data on 10 Dec 2026, around 00:18 Asia/Dhaka (UTC+6).
+Screenshots were taken headless from the live site (https://solana-token-briefing.vercel.app) on 10 Dec 2026, around 01:02 Asia/Dhaka (UTC+6).
 
 ---
 
