@@ -8,6 +8,8 @@
 
 Then share it: every briefing has a **share card image** and a link that unfurls on X.
 
+**Live demo: https://solana-token-briefing.vercel.app**
+
 > Built from December 2026 for the **Superteam × CoinGecko “Long Tail” hackathon** (Analytics, Data & Media track). Not affiliated with or endorsed by CoinGecko.
 
 It never gives buy or sell signals and never predicts prices. Every number on screen comes from a CoinGecko API response or is computed from one; when data is missing the app says so instead of guessing.
@@ -91,7 +93,7 @@ Try these from the home page: JUP, BONK, WIF, JTO, PYTH, RAY, or paste a mint su
 
 ## Deploy to Vercel
 
-1. Push this repo to GitHub (done) and sign in at [vercel.com](https://vercel.com).
+1. Push this repo to GitHub (done) and sign in at [vercel.com](https://vercel.com). (The live demo above was deployed from the same files with the Vercel API.)
 2. **Add New → Project → Import** `solana-token-briefing`. No build settings are needed: `vercel.json` serves `public/` and turns `api/*.js` into serverless functions.
 3. In **Settings → Environment Variables**, add `COINGECKO_API_KEY` with your key (Production and Preview), then deploy.
 4. Open `https://<your-project>.vercel.app/api/health`. It should report `"keyConfigured": true` (the key itself is never shown).

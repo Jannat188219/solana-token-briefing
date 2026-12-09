@@ -18,14 +18,8 @@
   ],
   "functions": {
     "api/*.js": {
-      "maxDuration": 30
-    },
-    "api/card.js": {
       "maxDuration": 30,
-      "includeFiles": "{assets/**,public/brand/**}"
-    },
-    "api/share.js": {
-      "includeFiles": "public/index.html"
+      "includeFiles": "{assets/**,public/index.html,public/brand/**}"
     }
   },
   "headers": [
